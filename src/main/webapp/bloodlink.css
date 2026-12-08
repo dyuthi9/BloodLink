@@ -1,0 +1,267 @@
+/* =====================================================
+   BLOODLINK THEME  -  load LAST on every page
+   (after style.css / admin.css / dashboard.css)
+===================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #c8102e;
+    --primary-dark: #8f0a22;
+    --red: #c8102e;
+    --dark-red: #8f0a22;
+    --maroon: #7a0016;
+    --maroon-deep: #52000f;
+    --nav: #ffffff;
+    --navy: #4a0a16;
+    --dark: #2b0d14;
+    --text: #4a2a31;
+    --muted: #9a7a82;
+    --border: #f6d3d9;
+    --background: #fff5f6;
+    --blush: #ffe3e8;
+    --green: #18a66a;
+    --shadow: 0 12px 34px rgba(143, 10, 34, 0.10);
+}
+
+body {
+    background:
+        radial-gradient(circle at 0% 0%, #ffe1e6 0, transparent 38%),
+        radial-gradient(circle at 100% 100%, #ffd3da 0, transparent 40%),
+        #fff6f7;
+    background-attachment: fixed;
+    color: var(--text);
+}
+
+/* ---------- LOGO ---------- */
+.logo, .navbar .logo, .auth-navbar .logo, .admin-navbar .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-style: normal; color: var(--maroon);
+}
+.logo .logo-icon,
+.navbar .logo-icon, .auth-navbar .logo-icon, .admin-navbar .logo-icon {
+    width: 40px; height: 40px; border-radius: 50% 50% 50% 8px;
+    transform: rotate(-45deg);
+    background: linear-gradient(145deg, #e8132f, var(--maroon));
+    color: #fff; font-size: 17px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 14px rgba(200, 16, 46, .35);
+}
+.logo .logo-icon i { transform: rotate(45deg); }
+.logo-text {
+    display: flex; flex-direction: column; line-height: 1.1;
+    font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700;
+}
+.logo-text small {
+    font-family: 'Poppins', sans-serif; font-size: 8px; font-weight: 500;
+    letter-spacing: .4px; color: var(--muted); margin-top: 3px;
+}
+
+/* ---------- TOP NAVBAR (public pages) ---------- */
+.navbar, .auth-navbar {
+    background: rgba(255, 255, 255, .88);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+.navbar nav a { color: var(--maroon); }
+.navbar nav a:hover { background: var(--blush); }
+.navbar nav a.active { background: var(--maroon); color: #fff; }
+.navbar .profile, .navbar .profile-icon {
+    width: auto; height: auto; padding: 9px 20px; border-radius: 30px;
+    background: var(--maroon); font-size: 12px; font-weight: 600;
+}
+.navbar .profile::after, .navbar .profile-icon::after {
+    content: " Login"; margin-left: 6px; font-family: 'Poppins', sans-serif;
+}
+.navbar .profile:hover, .navbar .profile-icon:hover { background: var(--primary); }
+.back-home, .auth-navbar .back-home { background: var(--maroon); color: #fff; }
+.back-home:hover, .auth-navbar .back-home:hover { background: var(--primary); }
+
+/* ---------- BUTTONS ---------- */
+.primary-btn, .auth-button, .search-button, .dashboard-btn, .logout-btn, .admin-logout {
+    background: linear-gradient(135deg, #d4102f, var(--maroon));
+    color: #fff; border: none; border-radius: 30px;
+    box-shadow: 0 8px 20px rgba(143, 10, 34, .22);
+}
+.primary-btn:hover, .auth-button:hover, .search-button:hover, .dashboard-btn:hover {
+    background: linear-gradient(135deg, var(--primary), var(--maroon-deep));
+    box-shadow: 0 10px 24px rgba(143, 10, 34, .3);
+}
+.secondary-btn {
+    background: #fff; color: var(--maroon);
+    border: 1.5px solid var(--maroon); border-radius: 30px;
+}
+.secondary-btn:hover { background: var(--maroon); color: #fff; }
+
+/* ---------- HERO ---------- */
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark); font-weight: 800; letter-spacing: -.5px;
+}
+.hero-content h1 span { color: var(--primary); }
+.tag {
+    background: #fff; color: var(--maroon);
+    border: 1px solid var(--border); border-radius: 30px;
+}
+.tag span { background: var(--primary); }
+.hero-content > p { color: var(--text); }
+.illustration {
+    background: transparent !important; box-shadow: none !important;
+    border: none !important; display: flex; align-items: center; justify-content: center;
+}
+.illustration svg { filter: drop-shadow(0 20px 30px rgba(143, 10, 34, .25)); max-width: 100%; }
+.verified-badge {
+    background: #fff; border: 1px solid var(--border);
+    box-shadow: var(--shadow); color: var(--dark);
+}
+.verified-icon { background: var(--blush); color: var(--primary); }
+.verified-badge strong { color: var(--maroon); }
+footer, .admin-footer p { color: var(--maroon); }
+
+/* ---------- AUTH (login / register / edit) ---------- */
+.auth-body { background: transparent; }
+.auth-container, .register-card, .auth-body > .auth-card {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 26px; box-shadow: var(--shadow);
+}
+.auth-card h1, .auth-card h2, .register-card h1, .register-card h2 {
+    font-family: 'Playfair Display', serif; color: var(--maroon);
+}
+.auth-icon { background: var(--blush); color: var(--primary); }
+.auth-container > .auth-message,
+.auth-message.auth-message-panel {
+    background:
+        radial-gradient(circle at 85% 85%, rgba(255,255,255,.14) 0, transparent 40%),
+        linear-gradient(160deg, #a50f2a, var(--maroon-deep));
+    color: #fff;
+}
+.auth-container > .auth-message h2 {
+    font-family: 'Playfair Display', serif; font-style: italic; color: #fff;
+}
+.input-box, .search-field select, .search-field input, .form-group select, .form-group textarea {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 12px;
+}
+.input-box:focus-within, .search-field select:focus, .search-field input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary); box-shadow: 0 0 0 4px rgba(200, 16, 46, .10);
+}
+.input-box i { color: var(--primary); }
+.auth-footer a, .home-link { color: var(--primary); }
+.cancel-edit { border-radius: 30px; }
+
+/* donor / admin role switch on login pages */
+.role-switch {
+    display: flex; gap: 6px; padding: 5px; margin: 0 auto 18px;
+    background: var(--blush); border-radius: 30px;
+}
+.role-switch a {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 14px; border-radius: 30px;
+    font-size: 13px; font-weight: 600; color: var(--maroon); transition: .25s;
+}
+.role-switch a.active {
+    background: linear-gradient(135deg, #d4102f, var(--maroon)); color: #fff;
+    box-shadow: 0 6px 14px rgba(143, 10, 34, .25);
+}
+
+/* ---------- SEARCH + DONOR CARDS ---------- */
+.search-heading h1, .results-heading h2, .section-heading h2, .section-title h2 {
+    font-family: 'Playfair Display', serif; color: var(--maroon);
+}
+.search-heading h1 span { color: var(--primary); }
+.search-box, .donor-card, .profile-card, .edit-card, .history-card,
+.stat-card, .management-card {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 20px; box-shadow: var(--shadow);
+}
+.donor-card:hover, .stat-card:hover, .management-card:hover {
+    border-color: #f0a8b4; transform: translateY(-3px);
+}
+.donor-blood, .blood-badge {
+    background: linear-gradient(145deg, #e8132f, var(--maroon));
+    color: #fff; border-radius: 50% 50% 50% 12px;
+}
+.blood-badge { border-radius: 14px; }
+.donor-details h3 { color: var(--maroon); }
+.available-status { background: #e4f8ed; color: var(--green); border-radius: 20px; }
+.results-count { background: var(--blush); color: var(--maroon); border-radius: 20px; }
+.edit-btn { background: var(--blush); color: var(--maroon); border-radius: 30px; }
+.edit-btn:hover { background: var(--maroon); color: #fff; }
+.delete-btn { border-radius: 30px; }
+
+/* ---------- WELCOME BANNERS ---------- */
+.dashboard-heading, .admin-welcome {
+    background:
+        radial-gradient(circle at 90% 20%, rgba(255,255,255,.16) 0, transparent 35%),
+        linear-gradient(135deg, #b30f2b, var(--maroon-deep));
+    border-radius: 26px; color: #fff;
+    box-shadow: 0 16px 40px rgba(122, 0, 22, .25);
+}
+.dashboard-heading h1, .admin-welcome h1 { font-family: 'Playfair Display', serif; }
+
+/* ---------- STAT / MANAGEMENT ICONS ---------- */
+.stat-icon.red, .management-icon { background: var(--blush); color: var(--primary); }
+.profile-avatar, .history-icon { background: var(--blush); color: var(--primary); }
+.profile-item { background: #fff8f9; border-color: var(--border); }
+
+/* =====================================================
+   SIDEBAR LAYOUT (admin pages + donor dashboard)
+   matches the dark-maroon left rail in the mockup
+===================================================== */
+@media (min-width: 992px) {
+    .admin-body, .dashboard-body { padding-left: 250px; }
+
+    .admin-navbar, .dashboard-navbar {
+        position: fixed; top: 0; left: 0; bottom: 0; z-index: 100;
+        width: 250px; max-width: none; height: auto; margin: 0;
+        padding: 26px 16px 22px;
+        display: flex; flex-direction: column; align-items: stretch;
+        justify-content: flex-start; gap: 26px;
+        background: linear-gradient(180deg, #8f0a22 0%, var(--maroon-deep) 100%);
+        border: none; border-radius: 0 28px 28px 0;
+        box-shadow: 8px 0 30px rgba(82, 0, 15, .25);
+    }
+    .admin-navbar .logo, .dashboard-navbar .logo { color: #fff; padding: 0 6px; }
+    .admin-navbar .logo-text small, .dashboard-navbar .logo-text small { color: rgba(255,255,255,.65); }
+    .admin-navbar .logo-icon, .dashboard-navbar .logo-icon { background: #fff; color: var(--primary); }
+
+    .admin-navbar nav, .dashboard-navbar nav {
+        display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+    }
+    .admin-navbar nav a, .dashboard-navbar nav a {
+        display: flex; align-items: center; gap: 12px;
+        padding: 13px 16px; border-radius: 12px;
+        color: rgba(255, 255, 255, .85); font-size: 13px; font-weight: 500;
+    }
+    .admin-navbar nav a i, .dashboard-navbar nav a i { width: 18px; text-align: center; }
+    .admin-navbar nav a:hover, .dashboard-navbar nav a:hover { background: rgba(255, 255, 255, .10); color: #fff; }
+    .admin-navbar nav a.active, .dashboard-navbar nav a.active {
+        background: linear-gradient(135deg, #e8132f, #b30f2b); color: #fff; font-weight: 600;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, .25);
+    }
+    .admin-logout, .logout-btn {
+        margin-top: auto; justify-content: flex-start; gap: 12px;
+        padding: 13px 16px; border-radius: 12px; font-size: 13px;
+        background: transparent; box-shadow: none; color: rgba(255,255,255,.85);
+        border: 1px solid rgba(255,255,255,.18);
+    }
+    .admin-logout:hover, .logout-btn:hover { background: rgba(255,255,255,.12); transform: none; }
+}
+
+/* below 992px the rail becomes a normal top bar */
+@media (max-width: 991px) {
+    .admin-navbar, .dashboard-navbar {
+        background: linear-gradient(135deg, #8f0a22, var(--maroon-deep));
+        flex-wrap: wrap; gap: 10px; border-radius: 20px;
+    }
+    .admin-navbar .logo, .dashboard-navbar .logo { color: #fff; }
+    .admin-navbar .logo-text small, .dashboard-navbar .logo-text small { display: none; }
+    .admin-navbar nav a, .dashboard-navbar nav a { color: #fff; }
+    .admin-navbar nav a.active, .dashboard-navbar nav a.active { background: var(--primary); }
+    .logo-text { font-size: 19px; }
+}
+@media (max-width: 560px) {
+    .logo-text small { display: none; }
+    .navbar .profile::after, .navbar .profile-icon::after { content: ""; }
+    .navbar .profile, .navbar .profile-icon { padding: 10px 13px; }
+}
